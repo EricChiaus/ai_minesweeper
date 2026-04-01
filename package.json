@@ -1,0 +1,35 @@
+{
+  "name": "minesweeper",
+  "version": "1.0.0",
+  "description": "A modern Minesweeper game with adaptive sizing",
+  "main": "index.html",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "serve": "py -m http.server 8000",
+    "dev": "concurrently \"npm run serve\" \"npm run test:watch\""
+  },
+  "keywords": ["minesweeper", "game", "javascript", "playwright"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/jest": "^29.5.8",
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "collectCoverageFrom": [
+      "**/*.js",
+      "!**/node_modules/**",
+      "!**/tests/**"
+    ]
+  }
+}
