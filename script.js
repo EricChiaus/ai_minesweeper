@@ -42,6 +42,38 @@ class Minesweeper {
         
         // Prevent right-click context menu on game board
         this.gameBoard.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        window.addEventListener('resize', () => this.updateDifficultyAvailability());
+        this.updateDifficultyAvailability();
+    }
+
+    updateDifficultyAvailability() {
+        const MIN_CELL_SIZE = 20;
+
+        this.difficultyBtns.forEach(btn => {
+            const difficulty = btn.dataset.difficulty;
+            const cols = this.difficulties[difficulty].cols;
+            // Minimum viewport width needed so cells are at least MIN_CELL_SIZE px wide:
+            // cellSize = floor(innerWidth * 0.9 / cols) - 2 >= MIN_CELL_SIZE
+            // => innerWidth >= (MIN_CELL_SIZE + 2) * cols / 0.9
+            const minWidth = Math.ceil((MIN_CELL_SIZE + 2) * cols / 0.9);
+            const tooSmall = window.innerWidth < minWidth;
+
+            btn.disabled = tooSmall;
+            btn.title = tooSmall
+                ? `Requires ${minWidth}px screen width (yours: ${window.innerWidth}px)`
+                : '';
+        });
+
+        // If the active difficulty just became unavailable, fall back to easy
+        const currentBtn = [...this.difficultyBtns].find(
+            btn => btn.dataset.difficulty === this.currentDifficulty
+        );
+        if (currentBtn?.disabled) {
+            this.currentDifficulty = 'easy';
+            this.updateDifficultyButtons();
+            this.newGame();
+        }
     }
     
     updateDifficultyButtons() {

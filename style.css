@@ -18,7 +18,7 @@ body {
     border-radius: 15px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     padding: 30px;
-    min-width: 400px;
+    min-width: min(400px, 95vw);
     width: fit-content;
     max-width: 95vw;
 }
@@ -100,10 +100,19 @@ h1 {
     transition: all 0.3s ease;
 }
 
-.diff-btn:hover {
+.diff-btn:hover:not(:disabled) {
     background: #1976D2;
     transform: translateY(-2px);
 }
+
+.diff-btn:disabled {
+    background: #bbb;
+    color: #777;
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
 
 .diff-btn.active {
     background: #FF9800;
